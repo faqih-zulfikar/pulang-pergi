@@ -1,0 +1,48 @@
+OJOL RUSH: KREDIT ASET
+
+Game ini fiksi dan satir. Nama driver, resto, toko, dan aplikasi adalah rekaan.
+Rute dan gedung dibuat ulang secara bebas dan dipadatkan; bukan peta atau denah resmi.
+
+Mesin 3D
+  three.js r149, lisensi MIT, https://threejs.org
+
+Langit
+  Poly Haven (CC0), https://polyhaven.com
+  kloofendal_48d_partly_cloudy_puresky, qwantani_sunset_puresky
+
+Tekstur aspal, trotoar, beton, rumput, kulit kayu, daun, dan muka gedung
+  ambientCG (CC0), https://ambientcg.com
+  Road012B, PavingStones128, PavingStones136, Concrete034, Grass004, Bark014,
+  LeafSet022, LeafSet024, Facade001, Facade005, Facade006, Facade021C sampai Facade025C
+
+Model orang
+  Microsoft Rocketbox Avatar Library, https://github.com/microsoft/Microsoft-Rocketbox
+  Pose, warna jaket, dan seragam diubah untuk game ini. Lisensi asli:
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+DATA PETA
+Jalan, kali, Situ Cipondoh, rel, dan letak halte koridor Cipondoh, Daan Mogot, sampai Grogol: (c) kontributor OpenStreetMap, lisensi ODbL 1.0
+Bentuk Simpang Susun Semanggi, serta jalan, gedung, taman, kali, dan rel di kawasan Medan Merdeka, Gambir, Lapangan Banteng, dan Kompleks Kemenkeu: (c) kontributor OpenStreetMap, lisensi ODbL 1.0
+https://www.openstreetmap.org/copyright

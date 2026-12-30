@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pulang-Pergi: Cipondoh ke Lapangan Banteng</title>
+<meta name="description" content="Narik ojek online keliling Jakarta terbuka: Stadion GBK, Simpang Semanggi, Bundaran HI, Monas, sampai Kompleks Kemenkeu.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap');
+:root{color-scheme:dark;--ink:#f3f5f4;--dim:#a9b4b0;--g:#17a35a;--y:#ffc928;--panel:#101614ee;--garis:#ffffff1f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0f0e;color:var(--ink);font:500 18px/1.35 "Barlow Condensed","Arial Narrow",Arial,sans-serif}
+#wrap{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none}
+#wrap>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#hud{pointer-events:none}
+button{font:700 19px/1.1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:#fff;background:var(--g);border:0;border-radius:8px;min-height:44px;padding:8px 18px;cursor:pointer}
+button:hover:not(:disabled){filter:brightness(1.12)}button:focus-visible{outline:3px solid var(--y);outline-offset:2px}button.alt{background:#ffffff1c}
+.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px 14px;overflow:auto;z-index:5}[hidden]{display:none!important}
+.card{background:var(--panel);border:1px solid var(--garis);border-radius:14px;padding:18px 20px;width:100%;max-width:460px;max-height:100%;overflow:auto;touch-action:pan-y}
+.card h2{margin:0;font-size:30px;line-height:1.05;font-weight:800}.card p{margin:8px 0;color:var(--dim)}.card p b{color:var(--ink)}
+#menu{justify-content:flex-start;padding-left:max(4vw,14px);background:linear-gradient(90deg,#050807b8,#05080733 55%,transparent)}
+#menu h1{margin:0;font-size:54px;line-height:.9;font-weight:800;color:var(--y);letter-spacing:-.5px}
+.aksi{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.stars{font-size:36px;color:var(--y);letter-spacing:4px;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:12px 0}.grid div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--garis);padding:6px 0;color:var(--dim)}.grid b{color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:16px;color:var(--dim);margin:10px 0}.tb b{color:var(--ink)}
+.note{font-size:15px}.note a{color:var(--dim)}
+#atas{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));display:flex;gap:8px;z-index:3}#atas button{background:#0009;padding:0 12px;min-width:44px}
+/* HP di layar */
+#hp{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:14px;width:264px;background:#0c1110f5;border:3px solid #2a302e;border-radius:24px;padding:12px;z-index:4;box-shadow:0 10px 30px #0008;transition:transform .35s cubic-bezier(.2,.8,.2,1)}#hp[hidden]{display:block!important;transform:translateY(calc(100% + 30px));visibility:hidden;pointer-events:none;transition:transform .3s,visibility 0s .3s}
+#hp header{display:flex;justify-content:space-between;font-size:14px;color:var(--dim);margin-bottom:8px}#hp header b{color:#4fdc91}#hp h3{margin:0;font-size:22px;line-height:1.1;font-weight:800}#hp p{margin:6px 0;font-size:16px;color:#cfd8d4;line-height:1.3}
+#hp dl{margin:8px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:16px}#hp dt{color:var(--dim)}#hp dd{margin:0;text-align:right;font-weight:700}#hp .aksi{margin-top:8px}#hp .aksi button{flex:1;padding:8px 4px}#hp .note{margin:6px 0 0;font-size:14px;color:var(--dim)}
+#pesan{position:absolute;left:50%;top:102px;transform:translateX(-50%);max-width:min(440px,calc(100vw - 28px));background:#0c1110ec;border-left:4px solid #4fdc91;border-radius:8px;padding:8px 14px;font-size:17px;line-height:1.3;z-index:3;pointer-events:none}#pesan b{display:block;color:#4fdc91;font-size:14px}
+#peta{background:#0b0f0ef2;flex-direction:column;gap:8px;padding:10px}#peta canvas{flex:1;width:100%;min-height:0;border-radius:10px;touch-action:none;cursor:grab}#peta .row{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px}#peta .row span{color:var(--dim)}#pJ{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#peta .row button{flex:none}
+.ver{font-size:14px;margin:8px 0 0!important;padding-top:7px;border-top:1px solid var(--garis);font-variant-numeric:tabular-nums}
+.kep{display:flex;justify-content:space-between;align-items:baseline}.kep b{font-size:22px;color:var(--y)}#kIsi h3{margin:12px 0 2px;font-size:18px;color:var(--y)}.brs{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--garis)}.brs small{display:block;color:var(--dim);font-size:15px;line-height:1.2}.brs button{flex:none;min-width:104px;padding:6px 10px;font-size:17px}.brs button:disabled{background:#ffffff14;color:var(--dim);cursor:default}
+#toko .aksi{position:sticky;bottom:-20px;margin:0 -20px -20px;padding:10px 20px 14px;background:#101817}
+.mutu{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;font-size:16px;color:var(--dim)}.mutu span{margin-right:4px}.mutu button{font-size:16px;padding:6px 12px}#lIsi{display:grid;gap:6px}#lIsi button{text-align:left}#lIsi button:disabled{opacity:.6;cursor:default}
+#zRute{display:grid;gap:6px;margin:10px 0}.rute{text-align:left;padding:7px 12px;line-height:1.15}.rute small{display:block;font-weight:500;font-size:15px;opacity:.82}.rute:disabled:not(.alt){opacity:1}.rute:disabled{cursor:default}.bareng{border-top:1px solid var(--garis);margin-top:14px}.bareng h3{margin:10px 0 6px;font-size:20px}.bareng label{display:flex;align-items:center;gap:10px}input{font:600 18px/1.2 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:#fff;background:#ffffff14;border:1px solid #ffffff3a;border-radius:8px;min-height:44px;padding:8px 12px;width:100%}input:focus-visible{outline:3px solid var(--y)}#zKode{width:104px;text-transform:uppercase;letter-spacing:2px}#zKodeKu{font-size:34px;letter-spacing:5px}#zGalat{color:#ffd36b;min-height:1.3em}
+/* kendali sentuh */
+#sentuh{display:none;position:absolute;inset:0;z-index:2;pointer-events:none}#stik{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));width:136px;height:136px;border-radius:50%;background:#0b121066;border:2px solid #ffffff44;pointer-events:auto;touch-action:none}#stik i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#ffffffb0}
+#kanan{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:236px;height:216px}#kanan button{position:absolute;pointer-events:auto;border-radius:50%;padding:0;background:#0b1210a8;border:1.5px solid #ffffff55;font-size:15px;touch-action:none}#kanan button.on{background:var(--g)!important}#kanan button{line-height:1.05}
+#kanan [data-k=gas]{width:88px;height:88px;right:0;bottom:0;font-size:20px;background:#17a35acc}#kanan [data-k=rem]{width:70px;height:70px;right:98px;bottom:0}#kanan [data-k=tangan]{width:56px;height:56px;right:174px;bottom:30px;font-size:14px;line-height:1}#kanan [data-k=wheelie]{width:74px;height:74px;right:88px;bottom:74px;font-size:16px;background:#c4531fcc}#kanan [data-k=nitro]{width:62px;height:62px;right:8px;bottom:98px}#kanan [data-k=E]{width:56px;height:56px;right:72px;bottom:156px;font-size:22px;background:#b8860bcc}#kanan [data-k=klakson]{width:48px;height:48px;right:8px;bottom:168px;font-size:14px}
+@media(pointer:coarse){#sentuh.main{display:block}.ketik{display:none!important}}@media(pointer:fine){.jari{display:none!important}}
+#muat{background:#0b0f0e;flex-direction:column;gap:14px;text-align:center;z-index:9}#muat h1{margin:0;font-size:64px;line-height:.9;font-weight:800;color:var(--y)}#muat i{display:block;width:min(320px,70vw);height:6px;border-radius:3px;background:#ffffff1c;overflow:hidden}#muat i u{display:block;height:100%;width:0;background:var(--g);transition:width .3s}#muat a{color:var(--y)}
+@media(max-width:700px){#menu{align-items:flex-end;padding:10px;background:linear-gradient(0deg,#050807cc,transparent 85%)}#menu .card{max-width:none;max-height:76%;padding:14px}#menu h1{font-size:42px}.card h2{font-size:26px}#hp{right:50%;transform:translateX(50%);bottom:auto;top:120px}#hp[hidden]{transform:translate(50%,-160%)}#pesan{top:164px;left:auto;right:10px;transform:none;max-width:calc(100vw - 148px)}}
+@media(max-height:480px){#menu h1{font-size:32px}#menu h1,#menu h2{display:inline-block;margin-right:10px}#menu h2{font-size:22px}#menu .card p{margin:5px 0;font-size:16px;line-height:1.22}#menu .aksi{margin-top:7px}.card{padding:12px 14px}#menu .card{max-width:56vw}#hp{bottom:auto;top:56px;padding:8px 12px;width:330px;max-height:calc(100% - 62px);overflow:auto}#hp p{font-size:15px;margin:3px 0;line-height:1.2}#hp header{margin-bottom:3px}#hp dl{margin:4px 0;gap:0 12px;font-size:15px}#hp .aksi{margin-top:5px}#hp[hidden]{transform:translateX(120%)}#pesan{top:98px;max-width:46vw}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="cv"></canvas><canvas id="hud"></canvas>
+  <div id="atas" hidden><button id="bOrder">Order</button><button id="bPeta">Peta</button><button id="bJeda" aria-label="Jeda">II</button></div>
+  <div id="pesan" hidden></div>
+  <div id="hp" hidden><header><span id="hJam"></span><b id="hJenis"></b></header><h3 id="hJudul"></h3><p id="hIsi"></p><dl id="hData"></dl><div class="aksi"><button id="hYa">Ambil</button><button class="alt" id="hLain">Lainnya</button><button class="alt" id="hTidak">Tutup</button></div><p class="ketik note">Enter ambil, N lainnya, O tutup</p><div hidden></div></div>
+  <div id="sentuh"><div id="stik"><i></i></div><div id="kanan"><button data-k="gas">GAS</button><button data-k="rem">Rem</button><button data-k="tangan">Rem tangan</button><button data-k="wheelie">WHEELIE</button><button data-k="nitro">Nitro</button><button data-k="E">E</button><button data-k="klakson">Tin!</button></div></div>
+  <div class="ov" id="menu" hidden><div class="card">
+    <h1>Ojol Rush</h1><h2 id="mJudul">Jelajah Jakarta</h2>
+    <p id="mIsi">Keliling kota bebas pilih jalur, dari Senayan sampai Lapangan Banteng. Orderan masuk lewat HP.</p>
+    <div class="tb ketik"><b>W A S D / panah</b><span>gas, belok, rem</span><b>Spasi</b><span>rem tangan</span><b>Shift</b><span>nitro</span><b>Q (tahan)</b><span>wheelie, mulai 20 km/jam</span><b>E</b><span>turun motor, ambil, antar, isi bensin, servis</span><b>H</b><span>klakson</span><b>O, M</b><span>daftar orderan, peta besar (ketuk peta untuk menandai tujuan)</span></div>
+    <p class="jari">Jempol kiri: joystick untuk belok. Jempol kanan: gas, rem, nitro, WHEELIE, dan E.</p>
+    <p>Tabrak sedan dari depan atau belakang sambil wheelie di atas 40 km/jam, dan motornya terbang. Terobos lampu merah atau menabrak, dan polisi mengejar.</p>
+    <div class="tb ketik"><b>Di luar motor</b><span>E turun, naik kendaraan, masuk gedung</span><b>Klik / J, K, L</b><span>pukul, tendang, tangkis</span><b>Shift, Spasi</b><span>lari, lompat; di air otomatis berenang</span><b>R (tahan)</b><span>isi tenaga sampai Mode Sakti</span><b>F, I, B</b><span>terbang, gelombang tenaga, panggil motor</span><b>Jadi raksasa</b><span>E turun dari motor, tahan R sampai Mode Sakti, lalu G. Ada 6 lawan</span></div>
+    <p class="jari">Di luar motor: joystick untuk jalan, geser layar untuk menengok. Lompat dua kali saat Mode Sakti untuk terbang.</p><p class="sentuh">Jadi raksasa: turun dari motor, tahan ISI TENAGA sampai Mode Sakti, lalu tekan E di tempat lapang.</p>
+    <p>Turun dari motor untuk jalan kaki, berenang, ambil kendaraan lain, melayani tantangan di titik merah, dan masuk ke kantor. Semua gedung di Kompleks Kemenkeu bisa dibuka.</p>
+    <p id="mSaldo"></p>
+    <div class="aksi"><button id="bMulai">Mulai narik</button><button class="alt" id="bPulang">Pulang-Pergi PNS</button><button class="alt" id="bBalap" style="display:none">Mode balapan</button><button class="alt" id="bGarasi">Garasi</button></div>
+    <div class="mutu" role="group"></div>
+    <p class="note">Game fiksi dan satir. Nama orang, warung, dan aplikasi rekaan; jarak kota dipadatkan. <a href="KREDIT.txt" target="_blank">Kredit aset dan peta</a></p>
+    <p class="ver" id="ver"></p>
+  </div></div>
+  <div class="ov" id="hasil" hidden><div class="card"><div class="stars" id="rB"></div><h2 id="rJ"></h2><p id="rS"></p><div class="grid" id="rG"></div><div class="aksi"><button id="rLanjut">Lanjut keliling</button><button class="alt" id="rUlang">Ulangi orderan</button></div></div></div>
+  <div class="ov" id="jeda" hidden><div class="card" style="max-width:360px"><h2>Ngopi sebentar</h2><p>Aplikasi dijeda.</p><div class="mutu" role="group"></div><div class="aksi"><button id="jLanjut">Lanjut narik</button><button class="alt" id="jBatal">Batalkan orderan</button><button class="alt" id="jMenu">Ke menu</button></div></div></div>
+  <div class="ov" id="tilang" hidden><div class="card" style="max-width:400px"><h2 id="tJ"></h2><p id="tU"></p><div class="grid" id="tG"></div><div class="aksi"><button id="tBayar"></button><button class="alt" id="tKabur">Kabur</button></div></div></div>
+  <div class="ov" id="balap" hidden><div class="card" style="max-width:520px"><h2>Mode balapan</h2><p>Peta yang sama dengan mode jelajah. Lewati semua gapura berurutan, jalurnya bebas. Semua memakai motor dengan tenaga yang sama.</p>
+    <div id="zRute"></div>
+    <div id="zLuar"><div class="aksi"><button id="zSolo">Lawan komputer</button></div>
+      <div class="bareng"><h3>Main bareng, 2 sampai 4 pemain</h3><label>Nama<input id="zNama" maxlength="24" autocomplete="nickname" placeholder="Pengemudi"></label><div class="aksi"><button id="zBuat">Buat ruang</button><input id="zKode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KODE" aria-label="Kode ruang"><button class="alt" id="zGabung">Gabung</button></div></div></div>
+    <div id="zRuang" hidden><div class="kep"><span>Kode ruang</span><b id="zKodeKu"></b></div><div id="zOrang"></div><div class="aksi"><button id="zSiap">Siap</button><button class="alt" id="zSalin">Salin tautan</button><button class="alt" id="zKeluar">Keluar ruang</button></div></div>
+    <p id="zGalat" role="status"></p><div class="aksi"><button class="alt" id="zTutup">Kembali ke menu</button></div></div></div>
+  <div class="ov" id="zasil" hidden><div class="card" style="max-width:420px"><h2 id="zJ"></h2><p id="zS"></p><div id="zT"></div><div class="aksi"><button id="zLagi"></button><button class="alt" id="zMenu">Ke menu</button></div></div></div>
+  <div class="ov" id="lift" hidden><div class="card" style="max-width:380px"><h2 id="lJ"></h2><p>Mau ke lantai berapa?</p><div id="lIsi"></div><div class="aksi"><button class="alt" id="lTutup">Tidak jadi</button></div></div></div>
+  <div class="ov" id="toko" hidden><div class="card"><div class="kep"><h2>Garasi</h2><b id="kUang"></b></div><div id="kIsi"></div><div class="aksi"><button class="alt" id="kTutup">Selesai</button></div></div></div>
+  <div class="ov" id="peta" hidden><div class="row"><b id="pJ">Peta Jakarta</b><button class="alt" id="pHapus" hidden>Hapus tanda</button><button class="alt" id="pTutup">Tutup</button></div><canvas id="pc"></canvas><div class="row"><span id="pKet"></span></div></div>
+  <div class="ov" id="muat"><h1>Ojol Rush</h1><i><u id="bar"></u></i><span id="mt">Memuat jalanan Jakarta</span></div>
+</div>
+<script>window.PULANG='./'</script>
+<script src="js/versi.js"></script>
+<script src="js/misi.js"></script>
+<script src="js/garasi.js"></script>
+<script src="js/jelajah.js"></script>
+</body>
+</html>
