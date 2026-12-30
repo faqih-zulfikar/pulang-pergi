@@ -43,6 +43,6 @@ SOFTWARE.
 
 
 DATA PETA
-Jalan, kali, Situ Cipondoh, rel, dan letak halte koridor Cipondoh, Daan Mogot, sampai Grogol: (c) kontributor OpenStreetMap, lisensi ODbL 1.0
+Jalan, kali, Situ Cipondoh, rel, dan letak halte koridor Cipondoh, Daan Mogot, Meruya, sampai Grogol dan Kebon Jeruk: (c) kontributor OpenStreetMap, lisensi ODbL 1.0
 Bentuk Simpang Susun Semanggi, serta jalan, gedung, taman, kali, dan rel di kawasan Medan Merdeka, Gambir, Lapangan Banteng, dan Kompleks Kemenkeu: (c) kontributor OpenStreetMap, lisensi ODbL 1.0
 https://www.openstreetmap.org/copyright

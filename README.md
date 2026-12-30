@@ -1,14 +1,14 @@
 # Pulang-Pergi
 
-Simulator berangkat dan pulang kerja naik motor, dari Situ Cipondoh di Tangerang ke Kompleks Kemenkeu di Lapangan Banteng, Jakarta. Satu perjalanan sekitar 11 sampai 12 menit.
+Simulator berangkat dan pulang kerja naik motor, dari Situ Cipondoh di Tangerang ke Kompleks Kemenkeu di Lapangan Banteng, Jakarta. Ada dua jalur: Daan Mogot (sekitar 14 menit kalau tertib) dan Meruya (sekitar 16 menit).
 
 ## Cara main
 
-Buka `index.html` di browser, lalu pilih berangkat atau pulang. Tidak perlu memasang apa pun.
+Buka `index.html` di browser, pilih jalur, lalu pilih berangkat atau pulang. Tidak perlu memasang apa pun.
 
-- Ikuti garis biru lewat Jl. Maulana Hasanudin dan Jl. Daan Mogot.
+- Ikuti garis biru. Jalur Daan Mogot lebar dan banyak lampu merah. Jalur Meruya lewat Pondok Bahar, Raden Saleh, dan Kebon Jeruk, lebih sempit dan berkelok.
 - Nilai kerapian turun kalau jatuh atau melanggar.
-- Di perlintasan Poris, berhentilah saat palang turun. Kereta benar-benar lewat.
+- Di perlintasan Poris (jalur Daan Mogot), berhentilah saat palang turun. Kereta benar-benar lewat.
 - Mode Sakti dan robot raksasa dari Ojol Rush tetap ada.
 
 ## Peta
