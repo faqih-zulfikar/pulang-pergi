@@ -19,13 +19,13 @@ function sambung(kode,baru,ulang){lepas();if(!ulang)N.ulang=0;if(location.protoc
   N.galat='';N.kode=kode;N.st='sambung';tampil();let ws;try{ws=new WebSocket(SERVER+'/keliling?r='+kode+'&d='+did+'&s='+SESI+(baru?'&baru=1':''))}catch(e){N.st=0;N.galat='Tidak bisa menyambung.';return tampil()}N.ws=ws;
   ws.onopen=()=>{ws.send(JSON.stringify({t:'halo',nm}));clearInterval(detak);detak=setInterval(()=>ws.readyState===1&&ws.send('p'),20000)};
   ws.onmessage=e=>{if(e.data==='q'||N.ws!==ws)return;let m;try{m=JSON.parse(e.data)}catch(x){return}pesan(m)};
-  ws.onclose=e=>{if(N.ws!==ws)return;const dalam=N.main;lepas();N.galat=TUTUP[e.code]||'Server tidak bisa dihubungi. Cek internet, lalu coba lagi.';
+  ws.onclose=e=>{if(N.ws!==ws)return;const dalam=N.main;if(!dalam&&!N.id&&!TUTUP[e.code])LACAK.catat('gagalsambung',{m:'bareng',c:e.code});lepas();N.galat=TUTUP[e.code]||'Server tidak bisa dihubungi. Cek internet, lalu coba lagi.';
     if(dalam){/* sedang main: coba sambung lagi, ruang yang sudah kosong dibuat ulang dengan kode yang sama */if([4003,4008,4009].includes(e.code)||++N.ulang>6){N.main=false;J.kata('Sambungan bareng putus. Jelajah lanjut sendiri','#ff9a8a');tombol()}else{if(N.ulang===1)J.kata('Sambungan putus, mencoba lagi','#ffd36b');coba=setTimeout(()=>sambung(N.kode,e.code===4005,true),e.code===4005||e.code===4010?300:1200*N.ulang)}}tampil()}}
 /* tutup soket saja, keadaan main tetap */
 function lepas(){clearInterval(detak);clearInterval(siar);clearTimeout(coba);const w=N.ws;N.ws=null;N.id=null;N.st=0;for(const o of N.L)buang(o);N.L.length=0;D.LAIN.length=0;if(w)try{w.close(1000)}catch(e){}}
 function putus(){N.main=false;N.galat='';lepas();tombol()}
 function pesan(m){
-  if(m.t==='isi'){const lama=N.main;Object.assign(N,{id:m.id,nm:m.nm,kode:m.kode,slot:m.slot,st:1,main:true,ulang:0,j0:kini()-m.jam*1000});dLama=tnLama='';clearInterval(siar);siar=setInterval(kabarkan,KIRIM*1000);if(lama)J.kata('Tersambung lagi','#7cf29a');else{$('bareng').hidden=true;J.mulai();sebar();J.selaras(jam(),true);J.besar('JELAJAH BERSAMA','Kode ruang '+N.kode,3)}tombol()}
+  if(m.t==='isi'){const lama=N.main;Object.assign(N,{id:m.id,nm:m.nm,kode:m.kode,slot:m.slot,st:1,main:true,ulang:0,j0:kini()-m.jam*1000});dLama=tnLama='';clearInterval(siar);siar=setInterval(kabarkan,KIRIM*1000);if(lama)J.kata('Tersambung lagi','#7cf29a');else{LACAK.catat('sambung',{m:'bareng'});$('bareng').hidden=true;J.mulai();sebar();J.selaras(jam(),true);J.besar('JELAJAH BERSAMA','Kode ruang '+N.kode,3)}tombol()}
   else if(m.t==='ruang'){for(const q of m.orang){if(q.i===N.id)continue;let o=N.L.find(o=>o.i===q.i);if(!o){o={i:q.i,nm:q.nm,s:q.s,w:WARNA[q.s%WARNA.length],d:null,v:0};o.c=D.WL(o.w);N.L.push(o);if(N.lihat)J.kata(q.nm+' bergabung','#7cf29a')}o.tn=q.tn||null}N.lihat=true;tombol();tampil()}
   else if(m.t==='g'){const o=N.L.find(o=>o.i===m.i);if(o&&Array.isArray(m.d)){if(o.d&&o.d[15]!==m.d[15])o.x=undefined;o.d=m.d;o.t=kini()}}
   else if(m.t==='tanda'){const o=N.L.find(o=>o.i===m.i);if(o){o.tn=m.tn;if(m.tn)J.kata(o.nm+' menandai tujuan di peta','#fff');tampil()}}

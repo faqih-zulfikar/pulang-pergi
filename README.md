@@ -15,6 +15,10 @@ Buka `index.html` di browser, pilih jalur, lalu pilih berangkat atau pulang. Tid
 
 Letak jalan utama, rel, dan danau mengikuti OpenStreetMap, dengan jarak yang dipadatkan. Kawasan Cipondoh dibuat sedikit lebih longgar daripada kawasan lain. Nama toko dan gerbang perumahan rekaan. Rinciannya ada di `KREDIT.txt`.
 
+## Statistik anonim
+
+`js/lacak.js` mencatat pemakaian dan galat program untuk Dasbor Game: kode perangkat acak, mode, hasil, dan jenis perangkat. Nama dan kode ruang tidak dikirim. Bisa dimatikan di menu dan layar jeda.
+
 ## Pengembangan
 
 Sumbernya ada di folder Ojol Rush. Untuk memperbarui salinan di sini:

@@ -65,11 +65,11 @@ button:hover:not(:disabled){filter:brightness(1.12)}button:focus-visible{outline
     <p id="mSaldo"></p>
     <div class="aksi"><button id="bMulai">Mulai narik</button><button class="alt" id="bPulang">Pulang-Pergi PNS</button><button class="alt" id="bBareng">Jelajah bersama</button><button class="alt" id="bBalap" style="display:none">Mode balapan</button><button class="alt" id="bGarasi">Garasi</button></div>
     <div class="mutu" role="group"></div>
-    <p class="note">Game fiksi dan satir. Nama orang, warung, dan aplikasi rekaan; jarak kota dipadatkan. <a href="KREDIT.txt" target="_blank">Kredit aset dan peta</a></p>
+    <div data-lacak></div><p class="note">Game fiksi dan satir. Nama orang, warung, dan aplikasi rekaan; jarak kota dipadatkan. <a href="KREDIT.txt" target="_blank">Kredit aset dan peta</a></p>
     <p class="ver" id="ver"></p>
   </div></div>
   <div class="ov" id="hasil" hidden><div class="card"><div class="stars" id="rB"></div><h2 id="rJ"></h2><p id="rS"></p><div class="grid" id="rG"></div><div class="aksi"><button id="rLanjut">Lanjut keliling</button><button class="alt" id="rUlang">Ulangi orderan</button></div></div></div>
-  <div class="ov" id="jeda" hidden><div class="card" style="max-width:360px"><h2>Ngopi sebentar</h2><p>Aplikasi dijeda.</p><div class="mutu" role="group"></div><div class="aksi"><button id="jLanjut">Lanjut narik</button><button class="alt" id="jBatal">Batalkan orderan</button><button class="alt" id="jMenu">Ke menu</button></div></div></div>
+  <div class="ov" id="jeda" hidden><div class="card" style="max-width:360px"><h2>Ngopi sebentar</h2><p>Aplikasi dijeda.</p><div class="mutu" role="group"></div><div data-lacak></div><div class="aksi"><button id="jLanjut">Lanjut narik</button><button class="alt" id="jBatal">Batalkan orderan</button><button class="alt" id="jMenu">Ke menu</button></div></div></div>
   <div class="ov" id="tilang" hidden><div class="card" style="max-width:400px"><h2 id="tJ"></h2><p id="tU"></p><div class="grid" id="tG"></div><div class="aksi"><button id="tBayar"></button><button class="alt" id="tKabur">Kabur</button></div></div></div>
   <div class="ov" id="balap" hidden><div class="card" style="max-width:520px"><h2>Mode balapan</h2><p>Peta yang sama dengan mode jelajah. Lewati semua gapura berurutan, jalurnya bebas. Semua memakai motor dengan tenaga yang sama.</p>
     <div id="zRute"></div>
@@ -89,6 +89,7 @@ button:hover:not(:disabled){filter:brightness(1.12)}button:focus-visible{outline
 </div>
 <script>window.PULANG='./'</script>
 <script src="js/versi.js"></script>
+<script src="js/lacak.js"></script><script>window.LACAK=window.LACAK||new Proxy({},{get:()=>()=>{}})/* game tetap jalan walau pencatat diblokir */</script>
 <script src="js/misi.js"></script>
 <script src="js/garasi.js"></script>
 <script src="js/jelajah.js"></script>
